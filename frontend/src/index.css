@@ -6,6 +6,23 @@
 
 @layer base {
   body {
-    @apply bg-[#FAF9F6] text-zinc-900 font-sans antialiased; /* Off-white premium furniture look */
+    @apply font-sans antialiased;
+    background-color: theme('colors.brand.sand');
+    color: theme('colors.brand.navy');
   }
+}
+
+/* Furlenco style clean scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FAFAFA; 
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1; 
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8; 
 }

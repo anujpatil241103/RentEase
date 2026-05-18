@@ -1,18 +1,32 @@
 import { useState, useEffect } from 'react';
 import { useGetOrdersQuery, useUpdateOrderStatusMutation } from '../../redux/slices/ordersApiSlice';
 import { toast } from 'react-toastify';
+import { Download, Loader2 } from 'lucide-react';
+import { generateInvoicePDF } from '../../utils/generatePDF';
 
 const OrderList = () => {
     const { data: orders, isLoading, error } = useGetOrdersQuery();
     const [updateOrderStatus, { isLoading: loadingUpdate }] = useUpdateOrderStatusMutation();
 
     const [localOrders, setLocalOrders] = useState([]);
+    const [downloadingOrder, setDownloadingOrder] = useState(null);
 
     useEffect(() => {
         if (orders) {
             setLocalOrders(orders);
         }
     }, [orders]);
+
+    const handleDownloadPDF = async (order) => {
+        setDownloadingOrder(order._id);
+        const success = await generateInvoicePDF(order, order.user);
+        setDownloadingOrder(null);
+        if (success) {
+            toast.success('Invoice downloaded successfully');
+        } else {
+            toast.error('Failed to generate invoice');
+        }
+    };
 
     const markDelivered = async (id) => {
         if (window.confirm('Mark this order as delivered?')) {
@@ -84,18 +98,28 @@ const OrderList = () => {
                                         </div>
                                     </td>
                                     <td className="whitespace-nowrap px-6 py-4">
-                                        {order.status !== "Delivered" ? (
+                                        <div className="flex gap-2 items-center">
+                                            {order.status !== "Delivered" ? (
+                                                <button 
+                                                    onClick={() => markDelivered(order._id)}
+                                                    className="text-amber-600 hover:text-amber-800 transition-colors font-medium text-xs border border-amber-200 bg-amber-50 px-2 py-1 rounded"
+                                                >
+                                                    Mark Delivered
+                                                </button>
+                                            ) : (
+                                                <button disabled className="text-zinc-400 font-medium text-xs border border-zinc-200 bg-zinc-50 px-2 py-1 rounded opacity-50 cursor-not-allowed">
+                                                    Delivered
+                                                </button>
+                                            )}
                                             <button 
-                                                onClick={() => markDelivered(order._id)}
-                                                className="text-amber-600 hover:text-amber-800 transition-colors font-medium text-xs border border-amber-200 bg-amber-50 px-2 py-1 rounded"
+                                                onClick={() => handleDownloadPDF(order)}
+                                                disabled={downloadingOrder === order._id}
+                                                title="Download Invoice"
+                                                className="text-brand-teal hover:text-teal-800 transition-colors border border-brand-mint bg-brand-sand px-2 py-1 rounded flex items-center gap-1 disabled:opacity-50"
                                             >
-                                                Mark Delivered
+                                                {downloadingOrder === order._id ? <Loader2 size={14} className="animate-spin" /> : <Download size={14} />}
                                             </button>
-                                        ) : (
-                                            <button disabled className="text-zinc-400 font-medium text-xs border border-zinc-200 bg-zinc-50 px-2 py-1 rounded opacity-50 cursor-not-allowed">
-                                                Delivered
-                                            </button>
-                                        )}
+                                        </div>
                                     </td>
                                 </tr>
                             ))}

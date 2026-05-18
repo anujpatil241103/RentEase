@@ -18,6 +18,13 @@ export const usersApiSlice = apiSlice.injectEndpoints({
                 body: data,
             }),
         }),
+        verifyOTP: builder.mutation({
+            query: (data) => ({
+                url: `${USERS_URL}/verify`,
+                method: 'POST',
+                body: data,
+            }),
+        }),
         logout: builder.mutation({
             query: () => ({
                 url: `${USERS_URL}/logout`,
@@ -44,6 +51,7 @@ export const usersApiSlice = apiSlice.injectEndpoints({
 export const {
     useLoginMutation,
     useRegisterMutation,
+    useVerifyOTPMutation,
     useLogoutMutation,
     useProfileMutation,
     useGetUsersQuery,

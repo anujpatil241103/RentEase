@@ -15,6 +15,7 @@ const updateAdmin = async () => {
             adminUser.name = 'anuj patil';
             adminUser.email = 'anuj.admin@example.com';
             adminUser.password = 'anujadmin123';
+            adminUser.isVerified = true;
             await adminUser.save();
             console.log('Admin user updated successfully');
         } else {
@@ -24,6 +25,7 @@ const updateAdmin = async () => {
                 email: 'anuj.admin@example.com',
                 password: 'anujadmin123',
                 isAdmin: true,
+                isVerified: true,
             });
             await adminUser.save();
             console.log('New admin user created successfully');

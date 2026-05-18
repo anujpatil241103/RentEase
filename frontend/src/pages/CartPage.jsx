@@ -18,24 +18,22 @@ const CartPage = () => {
         navigate('/login?redirect=/checkout');
     };
 
-    const glassCard = "bg-white/60 backdrop-blur-lg border border-white/50 shadow-[0_8px_30px_rgb(0,0,0,0.04)] rounded-2xl";
-
     return (
-        <div className="min-h-screen bg-slate-50 relative font-sans pt-12 pb-24">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <h1 className="text-4xl font-extrabold text-slate-900 mb-8 flex items-center gap-3">
-                    <ShoppingBag size={36} className="text-indigo-600" />
+        <div className="min-h-screen bg-brand-sand relative font-sans pt-10 pb-24">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h1 className="text-3xl md:text-4xl font-extrabold text-brand-navy mb-8 flex items-center gap-3">
+                    <ShoppingBag size={32} className="text-brand-teal" />
                     Shopping Cart
                 </h1>
 
                 {cartItems.length === 0 ? (
-                    <div className={`${glassCard} flex flex-col items-center justify-center p-16 text-center`}>
-                        <div className="h-24 w-24 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mb-6">
+                    <div className="bg-white border border-slate-200 rounded-xl flex flex-col items-center justify-center p-16 text-center shadow-sm">
+                        <div className="h-24 w-24 bg-brand-mint text-brand-teal rounded-full flex items-center justify-center mb-6">
                             <ShoppingBag size={48} />
                         </div>
-                        <h2 className="text-2xl font-bold text-slate-900 mb-2">Your cart is empty</h2>
+                        <h2 className="text-2xl font-bold text-brand-navy mb-2">Your cart is empty</h2>
                         <p className="text-slate-500 mb-8 max-w-md">Looks like you haven't added any premium furniture to your rental queue yet.</p>
-                        <Link to="/collection" className="bg-slate-900 text-white px-8 py-3 rounded-xl font-bold shadow-lg hover:bg-slate-800 transition-colors">
+                        <Link to="/collection" className="bg-brand-teal text-white px-8 py-3 rounded font-bold shadow-sm hover:bg-[#008A7B] transition-colors">
                             Browse Collection
                         </Link>
                     </div>
@@ -43,12 +41,12 @@ const CartPage = () => {
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                         <div className="lg:col-span-2 space-y-4">
                             {cartItems.map((item) => (
-                                <div key={item._id} className={`${glassCard} p-6 flex flex-col sm:flex-row items-center gap-6`}>
-                                    <div className="w-24 h-24 shrink-0 rounded-xl overflow-hidden bg-slate-100 border border-slate-200">
-                                        <img src={item.images?.[0] || 'https://via.placeholder.com/150'} alt={item.name} className="w-full h-full object-cover" />
+                                <div key={item._id} className="bg-white border border-slate-200 shadow-sm rounded-xl p-6 flex flex-col sm:flex-row items-center gap-6">
+                                    <div className="w-24 h-24 shrink-0 rounded bg-slate-100 p-2 border border-slate-100">
+                                        <img src={item.images?.[0] || 'https://via.placeholder.com/150'} alt={item.name} className="w-full h-full object-contain mix-blend-multiply" />
                                     </div>
                                     <div className="flex-1 text-center sm:text-left">
-                                        <Link to={`/product/${item._id}`} className="text-lg font-bold text-slate-900 hover:text-indigo-600 transition-colors">
+                                        <Link to={`/product/${item._id}`} className="text-lg font-bold text-brand-navy hover:text-brand-teal transition-colors">
                                             {item.name}
                                         </Link>
                                         <div className="text-sm font-medium text-slate-500 mt-1">
@@ -57,16 +55,16 @@ const CartPage = () => {
                                     </div>
                                     <div className="flex items-center gap-6">
                                         <div className="text-center">
-                                            <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Price</p>
-                                            <p className="font-bold text-slate-900">₹{item.price}</p>
+                                            <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Price</p>
+                                            <p className="font-extrabold text-brand-navy">₹{item.price}</p>
                                         </div>
                                         <div className="text-center">
-                                            <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Qty</p>
-                                            <p className="font-bold text-slate-900">{item.qty}</p>
+                                            <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Qty</p>
+                                            <p className="font-extrabold text-brand-navy">{item.qty}</p>
                                         </div>
                                         <button 
                                             onClick={() => removeFromCartHandler(item._id)}
-                                            className="text-red-500 hover:text-red-700 bg-red-50 p-2 rounded-lg transition-colors"
+                                            className="text-slate-400 hover:text-red-500 hover:bg-red-50 p-2 rounded transition-colors"
                                         >
                                             <Trash2 size={20} />
                                         </button>
@@ -76,34 +74,32 @@ const CartPage = () => {
                         </div>
 
                         <div className="lg:col-span-1">
-                            <div className={`${glassCard} p-8 sticky top-8`}>
-                                <h2 className="text-xl font-bold text-slate-900 mb-6 pb-4 border-b border-slate-200">Order Summary</h2>
+                            <div className="bg-white border border-slate-200 shadow-sm rounded-xl p-8 sticky top-8">
+                                <h2 className="text-xl font-bold text-brand-navy mb-6 pb-4 border-b border-slate-100">Order Summary</h2>
                                 
                                 <div className="space-y-4 mb-6">
-                                    <div className="flex justify-between text-slate-600">
-                                        <span>Total Items ({cartItems.reduce((acc, item) => acc + item.qty, 0)})</span>
+                                    <div className="flex justify-between text-slate-600 font-medium">
+                                        <span>Total Items</span>
+                                        <span>{cartItems.reduce((acc, item) => acc + item.qty, 0)}</span>
                                     </div>
-                                    <div className="flex justify-between text-slate-600">
-                                        <span>Shipping</span>
-                                        <span className="font-medium text-green-600">Free</span>
+                                    <div className="flex justify-between text-slate-600 font-medium">
+                                        <span>Delivery & Assembly</span>
+                                        <span className="text-brand-teal font-bold">Free</span>
                                     </div>
                                 </div>
 
-                                <div className="border-t border-slate-200 pt-6 mb-8">
+                                <div className="border-t border-slate-100 pt-6 mb-8">
                                     <div className="flex justify-between items-end">
-                                        <span className="text-lg font-bold text-slate-900">Subtotal</span>
-                                        <span className="text-3xl font-extrabold text-slate-900">
-                                            ₹
-                                            {cartItems
-                                                .reduce((acc, item) => acc + item.price, 0)
-                                                .toLocaleString()}
+                                        <span className="text-lg font-bold text-brand-navy">Subtotal</span>
+                                        <span className="text-3xl font-extrabold text-brand-navy">
+                                            ₹{cartItems.reduce((acc, item) => acc + item.price, 0).toLocaleString()}
                                         </span>
                                     </div>
                                 </div>
 
                                 <button 
                                     onClick={checkoutHandler}
-                                    className="w-full flex items-center justify-center gap-2 bg-indigo-600 text-white px-6 py-4 rounded-xl font-bold shadow-lg shadow-indigo-600/30 hover:bg-indigo-700 transition-[#000]"
+                                    className="w-full flex items-center justify-center gap-2 bg-brand-teal text-white px-6 py-4 rounded font-bold shadow-sm hover:bg-[#008A7B] transition-colors"
                                 >
                                     Proceed To Checkout
                                     <ArrowRight size={20} />

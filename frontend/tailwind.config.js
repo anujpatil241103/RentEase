@@ -7,14 +7,12 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: {
-          light: '#a1a1aa',
-          DEFAULT: '#18181b',
-          dark: '#000000',
-        },
-        accent: {
-          light: '#fde68a',
-          DEFAULT: '#d97706',
+        brand: {
+          navy: '#1D3557',     // Furlenco style deep navy
+          teal: '#00A896',     // Primary teal action color
+          mint: '#E0F2F1',     // Light mint background
+          orange: '#FFB703',   // Accent warm color
+          sand: '#FAFAFA',     // Off-white background
         }
       },
       fontFamily: {
@@ -23,4 +21,4 @@ export default {
     },
   },
   plugins: [],
-}
+} // force reload 2

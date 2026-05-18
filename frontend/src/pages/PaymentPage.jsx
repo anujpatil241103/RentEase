@@ -44,9 +44,18 @@ const PaymentPage = () => {
         const subtotal = cart.cartItems.reduce((acc, item) => acc + item.price, 0);
 
         try {
+            const formattedOrderItems = cart.cartItems.map(item => ({
+                name: item.name,
+                qty: item.qty,
+                image: item.images && item.images.length > 0 ? item.images[0] : item.image || '',
+                price: item.price,
+                rentalDurationDays: item.rentalDurationDays,
+                product: item._id || item.product,
+            }));
+
             // 1. Create standard Mongo Order
             const orderRes = await createOrder({
-                orderItems: cart.cartItems,
+                orderItems: formattedOrderItems,
                 shippingAddress: cart.shippingAddress,
                 paymentMethod,
                 itemsPrice: subtotal,
@@ -73,11 +82,11 @@ const PaymentPage = () => {
                 key: rpOrder.key, 
                 amount: rpOrder.amount,
                 currency: rpOrder.currency,
-                name: "Anti Gravity",
+                name: "RentEase",
                 description: "Furniture Rental Payment",
                 order_id: rpOrder.id,
                 theme: {
-                    color: "#3399cc",
+                    color: "#00A896", // brand-teal
                 },
                 handler: async function (response) {
                     try {
@@ -113,39 +122,39 @@ const PaymentPage = () => {
     const isLoading = isCreatingOrder || isCreatingRP || isVerifying;
 
     return (
-        <div className="min-h-screen bg-slate-50 relative font-sans pt-12 pb-24">
-            <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="min-h-screen bg-brand-sand relative font-sans pt-10 pb-24">
+            <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="text-center mb-10">
-                    <h1 className="text-4xl font-extrabold text-slate-900 mb-3">Payment Method</h1>
+                    <h1 className="text-3xl md:text-4xl font-extrabold text-brand-navy mb-3">Payment Method</h1>
                     <p className="text-slate-500">Select how you'd like to pay for your rentals.</p>
                 </div>
 
-                <div className="bg-white/60 backdrop-blur-lg border border-white/50 shadow-[0_8px_30px_rgb(0,0,0,0.04)] rounded-2xl p-8">
+                <div className="bg-white border border-slate-200 shadow-sm rounded-xl p-8">
                     <div className="space-y-4">
                         
-                        <label className={`flex items-center gap-4 p-4 border rounded-xl cursor-pointer transition-all ${paymentMethod === 'Razorpay' ? 'border-indigo-600 bg-indigo-50/50' : 'border-slate-200 hover:border-slate-300'}`}>
-                            <input type="radio" value="Razorpay" checked={paymentMethod === 'Razorpay'} onChange={(e) => setPaymentMethod(e.target.value)} className="w-5 h-5 text-indigo-600 focus:ring-indigo-500" />
-                            <CreditCard className="text-slate-700" size={24} />
+                        <label className={`flex items-center gap-4 p-5 border rounded cursor-pointer transition-all ${paymentMethod === 'Razorpay' ? 'border-brand-teal bg-brand-mint/30' : 'border-slate-200 hover:border-slate-300'}`}>
+                            <input type="radio" value="Razorpay" checked={paymentMethod === 'Razorpay'} onChange={(e) => setPaymentMethod(e.target.value)} className="w-5 h-5 text-brand-teal focus:ring-brand-teal" />
+                            <CreditCard className="text-brand-navy" size={24} />
                             <div>
-                                <h3 className="font-bold text-slate-900">Razorpay (Cards / Netbanking)</h3>
+                                <h3 className="font-bold text-brand-navy">Razorpay (Cards / Netbanking)</h3>
                                 <p className="text-sm text-slate-500">Fast and secure online payments natively powered by Razorpay checkout.</p>
                             </div>
                         </label>
 
-                        <label className={`flex items-center gap-4 p-4 border rounded-xl cursor-pointer transition-all ${paymentMethod === 'UPI' ? 'border-indigo-600 bg-indigo-50/50' : 'border-slate-200 hover:border-slate-300'}`}>
-                            <input type="radio" value="UPI" checked={paymentMethod === 'UPI'} onChange={(e) => setPaymentMethod(e.target.value)} className="w-5 h-5 text-indigo-600 focus:ring-indigo-500" />
-                            <Smartphone className="text-slate-700" size={24} />
+                        <label className={`flex items-center gap-4 p-5 border rounded cursor-pointer transition-all ${paymentMethod === 'UPI' ? 'border-brand-teal bg-brand-mint/30' : 'border-slate-200 hover:border-slate-300'}`}>
+                            <input type="radio" value="UPI" checked={paymentMethod === 'UPI'} onChange={(e) => setPaymentMethod(e.target.value)} className="w-5 h-5 text-brand-teal focus:ring-brand-teal" />
+                            <Smartphone className="text-brand-navy" size={24} />
                             <div>
-                                <h3 className="font-bold text-slate-900">UPI Interface</h3>
+                                <h3 className="font-bold text-brand-navy">UPI Interface</h3>
                                 <p className="text-sm text-slate-500">Simulated dynamic UPI support integrated via the generic Razorpay system module.</p>
                             </div>
                         </label>
 
-                        <label className={`flex items-center gap-4 p-4 border rounded-xl cursor-pointer transition-all ${paymentMethod === 'Cash on Delivery' ? 'border-indigo-600 bg-indigo-50/50' : 'border-slate-200 hover:border-slate-300'}`}>
-                            <input type="radio" value="Cash on Delivery" checked={paymentMethod === 'Cash on Delivery'} onChange={(e) => setPaymentMethod(e.target.value)} className="w-5 h-5 text-indigo-600 focus:ring-indigo-500" />
-                            <Banknote className="text-slate-700" size={24} />
+                        <label className={`flex items-center gap-4 p-5 border rounded cursor-pointer transition-all ${paymentMethod === 'Cash on Delivery' ? 'border-brand-teal bg-brand-mint/30' : 'border-slate-200 hover:border-slate-300'}`}>
+                            <input type="radio" value="Cash on Delivery" checked={paymentMethod === 'Cash on Delivery'} onChange={(e) => setPaymentMethod(e.target.value)} className="w-5 h-5 text-brand-teal focus:ring-brand-teal" />
+                            <Banknote className="text-brand-navy" size={24} />
                             <div>
-                                <h3 className="font-bold text-slate-900">Cash on Delivery (COD)</h3>
+                                <h3 className="font-bold text-brand-navy">Cash on Delivery (COD)</h3>
                                 <p className="text-sm text-slate-500">Pay in cash directly or utilizing QR codes upon delivery.</p>
                             </div>
                         </label>
@@ -155,14 +164,14 @@ const PaymentPage = () => {
                     <button 
                         onClick={processPaymentLogic}
                         disabled={isLoading}
-                        className="w-full mt-10 bg-slate-900 text-white px-6 py-4 rounded-xl font-bold shadow-xl shadow-slate-900/20 hover:bg-slate-800 transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
+                        className="w-full mt-10 bg-brand-teal text-white px-6 py-4 rounded font-bold shadow-sm hover:bg-[#008A7B] transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
                     >
                         {isLoading ? 'Processing Request...' : `Confirm & Pay with ${paymentMethod}`}
                     </button>
                     
                     <button 
                         onClick={() => navigate('/checkout')}
-                        className="w-full mt-4 bg-white text-slate-900 border border-slate-200 px-6 py-3 rounded-xl font-bold shadow-sm hover:bg-slate-50 transition-colors flex items-center justify-center gap-2"
+                        className="w-full mt-4 bg-white text-brand-navy border border-slate-200 px-6 py-3 rounded font-bold hover:bg-slate-50 transition-colors flex items-center justify-center gap-2"
                     >
                         Back to Shipping
                     </button>

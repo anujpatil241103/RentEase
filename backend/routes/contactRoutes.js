@@ -7,8 +7,10 @@ import {
     deleteContactMessage,
 } from '../controllers/contactController.js';
 import { protect, admin } from '../middleware/authMiddleware.js';
+import { validateRequest } from '../middleware/validationMiddleware.js';
+import { contactFormSchema } from '../validations/contactValidations.js';
 
-router.route('/').post(createContactMessage).get(protect, admin, getContactMessages);
+router.route('/').post(validateRequest(contactFormSchema), createContactMessage).get(protect, admin, getContactMessages);
 router
     .route('/:id')
     .put(protect, admin, updateContactStatus)
