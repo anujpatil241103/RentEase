@@ -25,8 +25,16 @@ const axiosBaseQuery =
     }
   };
 
+export const BASE_URL = import.meta.env.VITE_API_URL || '';
+
+export const getImageUrl = (imagePath) => {
+    if (!imagePath) return '';
+    if (imagePath.startsWith('http')) return imagePath;
+    return `${BASE_URL}${imagePath}`;
+};
+
 export const apiSlice = createApi({
-    baseQuery: axiosBaseQuery({ baseUrl: '' }), // Proxied by Vite in dev
+    baseQuery: axiosBaseQuery({ baseUrl: BASE_URL }), 
     tagTypes: ['Product', 'Order', 'User', 'Session'],
     endpoints: (builder) => ({}),
 });

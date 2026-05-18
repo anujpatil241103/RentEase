@@ -4,6 +4,7 @@ import { useDispatch } from 'react-redux';
 import { addToCart } from '../redux/slices/cartSlice';
 import { ShoppingBag, ChevronRight, Truck, ShieldCheck, RefreshCw, Star } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
+import { getImageUrl } from '../redux/slices/apiSlice';
 
 const HomePage = () => {
     const { data: products, isLoading, error } = useGetProductsQuery({});
@@ -54,7 +55,7 @@ const HomePage = () => {
                             <div className="bg-white rounded-2xl shadow-[0_10px_30px_rgb(0,0,0,0.08)] overflow-hidden relative group">
                                 <div className="aspect-[4/3] bg-slate-100 p-8 flex items-center justify-center">
                                     <img 
-                                        src={heroProduct?.images?.[0] || "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"} 
+                                        src={getImageUrl(heroProduct?.images?.[0]) || "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"} 
                                         alt={heroProduct?.name || "Hero Furniture"} 
                                         className="w-full h-full object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-500"
                                     />
@@ -133,7 +134,7 @@ const HomePage = () => {
                             <Link to={`/product/${product._id}`} key={product._id} className="group bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-lg transition-shadow duration-300 flex flex-col">
                                 <div className="h-48 bg-slate-100 relative p-4 flex items-center justify-center">
                                     <img 
-                                        src={product.images[0]} 
+                                        src={getImageUrl(product.images[0])} 
                                         alt={product.name} 
                                         className="h-full w-auto object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300" 
                                     />
